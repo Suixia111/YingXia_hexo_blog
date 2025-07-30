@@ -14,8 +14,8 @@ timezone: ''
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: http://ganah.github.io/
-# url: http://124.70.60.10/
+# url: http://ganah.github.io/
+url: http://124.70.60.10/
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
@@ -103,7 +103,7 @@ theme: fluid
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
-  type: ''
-  # type: git
-  # repo: root@124.70.60.10:/var/git/Hexo.git
-  # branch: master
+  # type: ''
+  type: git
+  repo: root@124.70.60.10:/var/git/Hexo.git
+  branch: main

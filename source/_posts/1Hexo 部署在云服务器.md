@@ -124,18 +124,26 @@ vim /etc/nginx/sites-available/default
 vim /var/git/Hexo.git/hooks/post-receive
 # 加入内容
 #!/bin/bash
-BRANCH="master"
-TARGET="/var/www/hexo"  # 这是正确的网站目录
+TARGET="/var/www/hexo"
+LOG="/var/log/hexo-deploy.log"
+
+echo "--- 部署开始 $(date) ---" >> $LOG
 
 while read oldrev newrev ref
 do
-    branch=$(git rev-parse --symbolic --abbrev-ref $ref)
-    if [ "$branch" == "$BRANCH" ]; then
-        # 只需检出文件，无需生成
-        git --work-tree=$TARGET checkout -f $BRANCH
-        echo "✅ 静态文件更新完成: $(date)"
-    fi
+  branch=$(git rev-parse --symbolic --abbrev-ref $ref)
+  echo "收到推送: $ref → 分支: $branch" >> $LOG
+  
+  if [ "$branch" = "main" ]; then
+    echo "检出 main 分支到 $TARGET" >> $LOG
+    git --work-tree=$TARGET checkout -f main
+    echo "✅ 网站已更新" >> $LOG
+  else
+    echo "跳过: 仅部署 main 分支" >> $LOG
+  fi
 done
+
+echo "--- 部署完成 $(date) ---\n" >> $LOG
 # 保存后，赋予可执行权限
 chmod +x /var/git/Hexo.git/hooks/post-receive
 ```
