@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+db.json
+*.log
+*.tmp
+node_modules/
+public/
+.deploy*/
+_multiconfig.yml
+themes/fluid/.git
